@@ -283,14 +283,15 @@ const fileF = await put("proj-c", "session-fff", "session.jsonl", Buffer.from(
     ["the wait notice", /Checking older sessions/],
     ["the wait notice's side effect warning", /session list may be unavailable meanwhile/],
     ["the wait notice bookkeeping", /dsh-skill-mcp-manager:checking-seen/],
-    ["the problem result", /\$\{affected\} older sessions cannot be opened/],
-    ["the all-clear result", /No session is affected/],
+    ["the problem result", /\$\{audit\.affected\} older sessions cannot be opened/],
+    ["an all-clear that says nothing", /shown && audit\.affected > 0/],
     ["the result bookkeeping", /dsh-skill-mcp-manager:result-shown/],
   ];
   for (const [what, pattern] of must) {
     if (!pattern.test(source)) failed.push(`client.js no longer carries ${what}`);
   }
-  if (!source.includes("Hide for now") || !source.includes("\"OK\"")) {
+  if (/No session is affected/.test(source)) failed.push("a check that found nothing must say nothing");
+  if (!source.includes("Hide for now")) {
     failed.push("a host change replaced the close control, but the copy was not updated with it");
   }
   // The banner must key off the host's state, never off the toast's "told"

@@ -227,21 +227,18 @@ window.__ModuleLoader__.load({ id: "skill-mcp-manager", factory: (require) => {
         }, "\u00d7"),
       );
     }
-    if (shown) {
-      const affected = audit.affected;
-      return h("div", { className: "smx-toast" + (affected > 0 ? " smx-toast--alert" : " smx-toast--ok"), role: "status" },
+    // Only a problem is news: a check that found nothing says nothing (on a fresh hosted box
+    // an all-clear toast read as noise to a person who never had a DSH session there).
+    if (shown && audit.affected > 0) {
+      return h("div", { className: "smx-toast smx-toast--alert", role: "status" },
         h("div", { className: "smx-toast__main" },
-          h("div", { className: "smx-toast__title" }, affected > 0
-            ? `After a DSH upgrade, ${affected} older sessions cannot be opened`
-            : "No session is affected"),
-          h("div", { className: "smx-toast__text" }, affected > 0
-            ? "Give the error to an AI to fix; details in Settings > Skills & MCP."
-            : "The session check is done and will not run again."),
+          h("div", { className: "smx-toast__title" }, `After a DSH upgrade, ${audit.affected} older sessions cannot be opened`),
+          h("div", { className: "smx-toast__text" }, "Give the error to an AI to fix; details in Settings > Skills & MCP."),
         ),
         h("button", {
           type: "button",
           className: "smx-toast__close",
-          title: affected > 0 ? "Hide for now" : "OK",
+          title: "Hide for now",
           onClick: () => {
             sessionRemember(RESULT_TOAST_KEY);
             setTick((value) => value + 1);
@@ -777,7 +774,6 @@ window.__ModuleLoader__.load({ id: "skill-mcp-manager", factory: (require) => {
     // direct children stay interactive, so the toast sizes and anchors itself.
     ".smx-toast { position:absolute; right:16px; bottom:16px; display:flex; align-items:flex-start; gap:10px; max-width:360px; padding:10px 12px; border-radius:10px; border:1px solid var(--dsw-alias-state-error-primary); background:var(--dsw-alias-bg-layer-1); box-shadow:0 8px 28px rgba(0,0,0,.18); pointer-events:auto; }",
     ".smx-toast--checking { border-color:var(--dsw-alias-border-l2); }",
-    ".smx-toast--ok { border-color:var(--dsw-alias-state-success-primary); }",
     ".smx-toast__main { min-width:0; }",
     ".smx-toast__title { font-size:13px; font-weight:600; color:var(--dsw-alias-label-primary); }",
     ".smx-toast__text { margin-top:4px; font-size:12px; color:var(--dsw-alias-label-secondary); }",
