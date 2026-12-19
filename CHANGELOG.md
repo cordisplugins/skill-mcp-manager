@@ -2,6 +2,12 @@
 
 All notable changes to dsh-skill-mcp-manager (能力库 / Capability) are documented here.
 
+## [1.3.4] — 2026-12-19
+
+### Fixed
+
+- **支持 React 19 peer**：`react` peer 由 `^18.2.0` 放宽为 `^18.2.0 || ^19.0.0`，客户端在 DSH 0.3 的 React 19.3.1 下照常运行。修复 1.3.3 作为框架固定插件（`framework/frame/packages.json`）时，全新 Blends 应用用 npm 安装报 ERESOLVE（skill-mcp-manager 要求 React 18，而 DSH 0.3 带入 React 19.3.1）的问题。
+
 ## [1.2.2] — 2026-10-03
 
 ### Changed
